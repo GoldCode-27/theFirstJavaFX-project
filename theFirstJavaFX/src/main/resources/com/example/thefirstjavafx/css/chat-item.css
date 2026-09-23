@@ -1,0 +1,7 @@
+.root:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+.root:selected {
+    -fx-background-color: #d0d0d0;
+}

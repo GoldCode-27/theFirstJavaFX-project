@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.thefirstjavafx.controllers.ProductDetailController" styleClass="dashboard-pane" prefHeight="600.0" prefWidth="800.0">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+    <center>
+        <HBox spacing="30">
+            <!-- Product Details Section -->
+            <VBox spacing="15" alignment="TOP_CENTER" HBox.hgrow="ALWAYS">
+                <ImageView fx:id="productImageView" fitHeight="250.0" fitWidth="250.0" pickOnBounds="true" preserveRatio="true" />
+                <Label fx:id="productNameLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Product Name" />
+                <Label fx:id="productPriceLabel" style="-fx-font-size: 18px;" text="\$0.00" />
+                <Text fx:id="productDescriptionText" wrappingWidth="300.0" text="Product description goes here..." />
+            </VBox>
+
+            <!-- Reviews Section -->
+            <VBox spacing="20" HBox.hgrow="ALWAYS">
+                <Label text="Customer Reviews" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+                <ScrollPane fx:id="reviewsScrollPane" fitToWidth="true" prefHeight="300">
+                    <VBox fx:id="reviewsContainer" spacing="10" />
+                </ScrollPane>
+
+                <!-- Write a Review Section -->
+                <VBox fx:id="writeReviewBox" spacing="10" styleClass="dashboard-card" style="-fx-padding: 15;">
+                    <Label text="Write a Review" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Rating:" />
+                        <ComboBox fx:id="ratingComboBox" promptText="Rate it" />
+                    </HBox>
+                    <TextArea fx:id="commentTextArea" promptText="Tell us what you think..." wrapText="true" />
+                    <Button fx:id="submitReviewButton" text="Submit Review" onAction="#handleSubmitReview" styleClass="primary-button" />
+                    <Label fx:id="reviewErrorLabel" textFill="red" />
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

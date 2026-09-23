@@ -1,0 +1,34 @@
+.root {
+    -fx-font-family: "San Francisco";
+}
+
+.list-view {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.list-cell {
+    -fx-padding: 10px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #d0d0d0;
+}
+
+.text-field {
+    -fx-background-color: #f2f2f2;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+}
+
+.button {
+    -fx-background-color: #0088cc;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}

@@ -1,0 +1,109 @@
+/* --- common.css --- */
+
+.root {
+
+    -fx-font-family: "Inter", "Arial", sans-serif;
+    -fx-base: #f8f9fa; /* Set the base color for the application */
+}
+
+/* --- General Button Styles with Transitions --- */
+.button {
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);
+    -fx-transition: all 0.2s ease-in-out; /* Smooth transition for all properties */
+}
+
+.button:hover {
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-scale-y: 1.05; /* Slightly increase size on hover */
+    -fx-scale-x: 1.05;
+}
+
+.button:pressed {
+    -fx-scale-y: 0.98; /* Slightly shrink on press */
+    -fx-scale-x: 0.98;
+}
+
+/* Primary Action Button */
+.primary-button { -fx-background-color: #007bff; }
+.primary-button:hover { -fx-background-color: #0056b3; }
+
+/* Success Button */
+.success-button { -fx-background-color: #28a745; }
+.success-button:hover { -fx-background-color: derive(#28a745, -20%); }
+
+/* Danger Button */
+.danger-button { -fx-background-color: #dc3545; }
+.danger-button:hover { -fx-background-color: derive(#dc3545, -20%); }
+
+/* --- Text Field & Form Styles --- */
+.text-field, .password-field, .text-area {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #dee2e6;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #6c757d;
+    -fx-background-insets: 0;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.text-field:focused, .password-field:focused, .text-area:focused {
+    -fx-border-color: #007bff;
+    -fx-effect: dropshadow(gaussian, rgba(0,123,255,0.25), 5, 0, 0, 1);
+}
+
+/* --- TableView Styles --- */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-font-weight: bold;
+    -fx-size: 13px;
+    -fx-padding: 10px;
+}
+
+.table-view .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 12px;
+}
+
+.table-view .table-row-cell {
+    -fx-transition: background-color 0.2s;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f1f8ff;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #cfe8ff;
+}
+
+/* --- Card Style for Dashboard Elements --- */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 4);
+    -fx-transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 5);
+    -fx-border-color: #28a745;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane stylesheets="@../css/common.css, @../css/dashboard.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.thefirstjavafx.controllers.UserDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 10 20; -fx-border-width: 0 0 1 0; -fx-border-color: #dee2e6;">
+            <Label text="User Dashboard" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Browse Products">
+                    <BorderPane>
+                        <top>
+                            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10;">
+                                <TextField fx:id="searchField" promptText="Search products..." HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="categoryComboBox" promptText="All Categories" />
+                            </HBox>
+                        </top>
+                        <center>
+                            <ScrollPane fitToWidth="true">
+                                <TilePane fx:id="productsTilePane" styleClass="products-tile-pane" />
+                            </ScrollPane>
+                        </center>
+                    </BorderPane>
+                </Tab>
+                <Tab text="Shopping Cart">
+                    <BorderPane styleClass="dashboard-pane">
+                        <center >
+                            <VBox spacing="15" alignment="TOP_CENTER">
+                                <Label text="Your Cart" styleClass="dashboard-title" />
+                                <ListView fx:id="cartList" />
+                            </VBox>
+                        </center>
+                        <bottom>
+                            <VBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 20;">
+                                <Label fx:id="totalLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Total: $0.00" />
+                                <Button onAction="#handleCheckout" styleClass="success-button" text="Proceed to Checkout" />
+                            </VBox>
+                        </bottom>
+                    </BorderPane>
+                </Tab>
+                <Tab text="Order History">
+                    <BorderPane styleClass="dashboard-pane">
+                        <center> <!-- Center the table -->
+                            <TableView fx:id="ordersTable">
+                                <columns>
+                                    <TableColumn fx:id="colOrderId" text="Order ID" />
+                                    <TableColumn fx:id="colOrderProductId" text="Product ID" />
+                                    <TableColumn fx:id="colOrderQuantity" text="Quantity" />
+                                    <TableColumn fx:id="colOrderPrice" text="Total Price" />
+                                    <TableColumn fx:id="colOrderDate" text="Order Date" />
+                                    <TableColumn fx:id="colPaymentMethod" text="Payment Method" />
+                                </columns>
+                            </TableView>
+                        </center>
+                    </BorderPane>
+                </Tab>
+                <Tab text="My Profile">
+                    <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+                        <Label styleClass="dashboard-title" text="My Profile" />
+                        <ImageView fx:id="profileImageView" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                            <clip>
+                                <Circle radius="75" />
+                            </clip>
+                        </ImageView>
+                        <Button onAction="#handleProfileImageBrowse" styleClass="primary-button" text="Change Picture" />
+                        <GridPane hgap="10" vgap="10" styleClass="dashboard-card" maxWidth="400">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <children>
+                                <Label text="First Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                <TextField fx:id="firstNameField" promptText="First Name" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                                <Label text="Last Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                <TextField fx:id="lastNameField" promptText="Last Name" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                                <Label text="Phone:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                <TextField fx:id="phoneField" promptText="Phone" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                                <Label text="New Password:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                <PasswordField fx:id="passwordField" promptText="New Password (optional)" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                                <Button onAction="#handleUpdateProfile" styleClass="primary-button" text="Update Profile" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+                            </children>
+                        </GridPane>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

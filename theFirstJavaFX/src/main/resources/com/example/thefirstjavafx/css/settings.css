@@ -1,0 +1,18 @@
+.root {
+    -fx-background-color: #f2f2f2;
+}
+
+.label {
+    -fx-font-size: 14px;
+}
+
+.toggle-button {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: #000000;
+    -fx-background-radius: 20;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #0088cc;
+    -fx-text-fill: #ffffff;
+}

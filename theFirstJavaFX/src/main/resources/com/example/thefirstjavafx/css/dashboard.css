@@ -1,0 +1,91 @@
+/* --- dashboard.css --- */
+
+/* --- TabPane Styling --- */
+.tab-pane {
+    -fx-tab-min-height: 40px; /* Increase tab height */
+    -fx-tab-max-height: 40px;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #f8f9fa;
+}
+
+/* Center the tabs within the header area */
+.tab-pane .tab-header-area {
+    -fx-alignment: center;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent; /* Make non-selected tabs blend in */
+    -fx-padding: 10 25 10 25;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3px 0;
+    -fx-transition: all 0.3s ease;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #e9ecef; /* Light hover effect */
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #007bff; /* Highlight selected tab with a border */
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #155724; /* Darker green for unselected tabs */
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #28a745; /* Main green for selected tabs */
+}
+
+/* --- General Dashboard Panes --- */
+.dashboard-pane {
+    -fx-padding: 25px;
+    -fx-background-color: #f8f9fa;
+}
+
+/* --- Re-using the .card style from common.css --- */
+.dashboard-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-padding: 25px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 3);
+}
+
+.dashboard-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #28a745; /* Main green for large titles */
+}
+
+/* --- Form Grid --- */
+.form-grid {
+    -fx-hgap: 15;
+    -fx-vgap: 15;
+}
+
+/* --- Product TilePane in User Dashboard --- */
+.products-tile-pane {
+    -fx-padding: 20px;
+    -fx-hgap: 20px;
+    -fx-vgap: 20px;
+}
+
+/* --- Dashboard Backgrounds --- */
+.user-dashboard-background {
+    -fx-background-image: url("../images/user_dashboard_bg.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.admin-dashboard-background {
+    -fx-background-image: url("../images/admin_dashboard_bg.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
